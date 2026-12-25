@@ -1,0 +1,27 @@
+# Beat Saber miss -> Coyote 3.0 zap
+# Channel power is 0-200. Pulse intensity is 0-100. Defaults are device maximum.
+
+[beatsaber]
+host = "127.0.0.1"
+port = 2946
+
+[coyote]
+# Leave empty to auto-scan for the Coyote 3.0 (Bluetooth name 47L121000).
+address = ""
+channel_power_a = 200
+channel_power_b = 200
+pulse_intensity = 100
+pulse_frequency = 10
+duration_s = 0.2
+soft_limit_a = 200
+soft_limit_b = 200
+# Caps stacked misses so a failed stream cannot hold max output indefinitely.
+max_continuous_s = 1.0
+
+[safety]
+require_confirm = true
+
+[overlay]
+enabled = true
+host = "127.0.0.1"
+port = 8765
