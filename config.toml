@@ -1,27 +1,47 @@
 # Beat Saber miss -> Coyote 3.0 zap
-# Channel power is 0-200. Pulse intensity is 0-100. Defaults are device maximum.
+# Restart the app after editing this file.
 
 [beatsaber]
+# DataPuller websocket. Use another PC's IP if Beat Saber is not on this machine.
 host = "127.0.0.1"
 port = 2946
 
 [coyote]
 # Leave empty to auto-scan for the Coyote 3.0 (Bluetooth name 47L121000).
 address = ""
-channel_power_a = 200
-channel_power_b = 200
+
+# Requested zap strength for each channel. Range: 0-200.
+# This is the main "shock power" setting.
+channel_power_a = 50
+channel_power_b = 50
+
+# Waveform strength inside each zap. Range: 0-100.
+# 0 is silent. 100 is the Coyote maximum.
 pulse_intensity = 100
+
+# Pulse speed. Range: 10-1000.
+# Lower = faster pulses. Higher = slower pulses.
 pulse_frequency = 10
+
+# How long each miss zaps, in seconds.
 duration_s = 0.2
+
+# Hardware ceiling stored on the Coyote. Range: 0-200.
+# Channel power cannot go above this, even if the app asks for more.
+# 200 is the Coyote 3.0 maximum.
 soft_limit_a = 200
 soft_limit_b = 200
-# Caps stacked misses so a failed stream cannot hold max output indefinitely.
+
+# If several misses land close together, zaps can stack.
+# This caps how long output can stay on without a break.
 max_continuous_s = 1.0
 
 [safety]
+# Ask for YES before the first armed hardware run.
 require_confirm = true
 
 [overlay]
+# OBS browser source: http://127.0.0.1:8765/
 enabled = true
 host = "127.0.0.1"
 port = 8765

@@ -53,7 +53,7 @@ On Windows you can also double-click `start.bat`. The first launch creates the v
 python -m beatsaber_zap
 ```
 
-The default output is maximum power. The first armed run asks you to type `YES`. `Ctrl+C` stops the app and sets both channels back to 0.
+The default output is low-moderate power. The first armed run asks you to type `YES`. `Ctrl+C` stops the app and sets both channels back to 0.
 
 The Coyote is found by scanning for Bluetooth name `47L121000`. To skip scanning, put the MAC address in `config.toml` or pass `--address`.
 
@@ -69,8 +69,8 @@ Edit `config.toml`:
 
 ```toml
 [coyote]
-channel_power_a = 40
-channel_power_b = 40
+channel_power_a = 50
+channel_power_b = 50
 pulse_intensity = 100
 duration_s = 0.2
 ```
